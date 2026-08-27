@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "你喜欢我吗？",
+    "navigationBarBackgroundColor": "#ffe3ee",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#ffe3ee"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

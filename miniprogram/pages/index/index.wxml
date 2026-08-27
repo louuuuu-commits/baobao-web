@@ -1,0 +1,41 @@
+<view class="page">
+
+  <!-- 背景漂浮小爱心 -->
+  <view class="bg-hearts">
+    <view wx:for="{{bgHearts}}" wx:key="index" class="bg-heart"
+          style="left:{{item.left}}vw;font-size:{{item.size}}rpx;animation-duration:{{item.dur}}s;animation-delay:{{item.delay}}s;">{{item.char}}</view>
+  </view>
+
+  <!-- 问题页 -->
+  <view class="card" wx:if="{{!liked}}">
+    <view class="title-wrap">
+      <text class="title">你喜欢我吗？</text>
+      <text class="beat-heart">💗</text>
+    </view>
+    <view class="subtitle">（请诚实回答哦～）</view>
+
+    <view class="btn-row">
+      <view class="btn like" hover-class="like-hover" bindtap="onLike">喜欢 💖</view>
+      <view wx:if="{{!dislikeHidden}}" class="btn dislike {{flash ? 'flash' : ''}}"
+            hover-class="dislike-hover" bindtap="onDislike"
+            style="transform: translateX({{offsetX}}px);">不喜欢</view>
+    </view>
+
+    <view class="runaway {{runawayShow ? 'show' : ''}}">{{runawayText}}</view>
+  </view>
+
+  <!-- 喜欢后的满屏弹跳页 -->
+  <block wx:else>
+    <view class="heart-bg-wrap">
+      <view class="heart-bg">❤️</view>
+    </view>
+    <view class="msg-box">
+      <text class="msg-text">我也最喜欢你啦！❤️</text>
+      <text class="msg-sub">永远永远～</text>
+    </view>
+    <image wx:for="{{items}}" wx:key="index" class="person-bounce"
+           src="/images/person.jpg"
+           style="left:{{item.left}}px;top:{{item.top}}px;width:{{item.w}}px;height:{{item.h}}px;animation-duration:{{item.dur}}s;animation-delay:{{item.delay}}s;" />
+  </block>
+
+</view>

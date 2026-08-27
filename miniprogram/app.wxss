@@ -1,0 +1,5 @@
+page {
+  background: linear-gradient(160deg, #ffd9e8 0%, #fff0f6 45%, #ffcfe1 100%);
+  height: 100%;
+  overflow: hidden;
+}
